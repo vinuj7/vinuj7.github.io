@@ -1,0 +1,885 @@
+/* Police unifiée pour tout le site */
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* Titres avec poids plus élevé */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+/* Styles pour la section d'accueil complète */
+.accueil-section {
+    background-color: #fff;
+    padding: 100px 0;
+    color: #333;
+}
+
+.des {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Conteneur interne pour limiter la largeur et le centrer */
+.accueil-section .conteneur {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Conteneur Flexbox pour le texte/bouton et l'image côte à côte */
+.accueil-content {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+/* Bloc de l'image (maintenant à droite) */
+.accueil-image {
+    flex: 1;
+    text-align: center;
+}
+
+.accueil-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Bloc du texte et du bouton (maintenant à gauche) */
+.accueil-text-button {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    line-height: 1.6;
+    font-size: 1.1em;
+}
+/* Style du bouton "Voir mes projets" */
+.projets-button {
+    background-color: green;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: -20px;
+}
+
+.projets-button:hover {
+    background-color: green;
+}
+
+/* Styles pour la section complète des projets */
+.projets-section {
+    padding: 60px 0;
+    text-align: center;
+    background-color: #f8f8f8;
+}
+
+.projets-section h2 {
+    font-size: 1.7em;
+    margin-bottom: 40px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: green;
+}
+
+/* Le conteneur Flexbox principal pour la grille */
+.projets-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Style de chaque carte de projet */
+.projet-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    flex-basis: calc(33.333% - 20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Style de l'image de chaque projet */
+.projet-card .projet-image {
+    width: calc(100% + 40px);
+    height: 180px;
+    object-fit: cover;
+    margin: -20px -20px 20px -20px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* Styles pour les éléments à l'intérieur de chaque carte */
+.projet-card h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.projet-card p {
+    font-size: 1em;
+    color: #666;
+    margin-bottom: 20px;
+    flex-grow: 1;
+    font-family: 'Poppins', sans-serif;
+}
+
+.projet-card button {
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.projet-card button:hover {
+    background-color: green;
+}
+
+/* MEDIA QUERIES POUR MOBILE - SCROLL HORIZONTAL */
+@media (max-width: 768px) {
+    .projets-section {
+        padding: 40px 0;
+    }
+    
+    .projets-grid {
+        display: flex;
+        flex-wrap: nowrap; /* Empêche le retour à la ligne */
+        justify-content: flex-start;
+        gap: 20px;
+        max-width: none;
+        margin: 0;
+        padding: 0 20px;
+        overflow-x: auto; /* Active le scroll horizontal */
+        scroll-snap-type: x mandatory; /* Snap pour s'arrêter sur chaque carte */
+        -webkit-overflow-scrolling: touch; /* Améliore le scroll sur iOS */
+        scrollbar-width: none; /* Firefox - cache la scrollbar */
+        -ms-overflow-style: none; /* IE - cache la scrollbar */
+    }
+    
+    /* Cache la scrollbar sur Chrome/Safari */
+    .projets-grid::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .projet-card {
+        flex-basis: calc(100vw - 60px); /* Une carte prend presque toute la largeur */
+        flex-shrink: 0; /* Empêche la carte de rétrécir */
+        max-width: 350px; /* Largeur maximale pour les très grands écrans */
+        scroll-snap-align: center; /* Centre la carte lors du scroll */
+        margin: 0 10px; /* Espacement entre les cartes */
+    }
+    
+    /* Optionnel : Indicateur visuel pour montrer qu'on peut scroller */
+    .projets-section::after {
+        content: "← Swipez pour voir plus →";
+        display: block;
+        text-align: center;
+        color: #999;
+        font-size: 0.9em;
+        margin-top: 20px;
+        font-family: 'Poppins', sans-serif;
+    }
+}
+
+/* Pour les très petits écrans */
+@media (max-width: 480px) {
+    .projet-card {
+        flex-basis: calc(100vw - 40px);
+        margin: 0 5px;
+    }
+    
+    .projets-grid {
+        padding: 0 10px;
+    }
+}
+
+
+
+/* Section des compétences - AJUSTEMENTS PRINCIPAUX */
+.competences-section {
+    padding: 60px 0;
+    text-align: center;
+    background-color: #f0f0f0;
+    position: relative; 
+}
+.competences-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: 50%;
+    bottom: 0;
+    background-color: #f0f0f0; /* ← Mettre votre couleur de fond actuelle */
+    margin-left: -50vw;
+    margin-right: -50vw;
+    z-index: -1;
+}
+.competences-section .conteneur {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.competences-section h2 {
+    font-size: 1.7em;
+    margin-bottom: 40px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+/* Conteneur principal pour les deux blocs (Flexbox) - AJUSTEMENTS */
+.competences-flex {
+    display: flex;
+    justify-content: space-between; /* Changé de center à space-between */
+    gap: 20px; /* Réduit le gap de 30px à 20px */
+    flex-wrap: nowrap; /* Empêche le wrap pour forcer les éléments sur une ligne */
+    align-items: stretch; /* Assure que les deux blocs ont la même hauteur */
+}
+
+/* Style des deux blocs de compétences - AJUSTEMENTS */
+.competences-card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    flex: 1; /* Changé de flex-basis: 45% à flex: 1 pour répartir équitablement */
+    min-width: 0; /* Évite les problèmes de débordement */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.competences-card h3 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    color: #333;
+    font-family: 'Poppins', sans-serif; /* Changé de Inter à Poppins pour cohérence */
+    font-weight: 600;
+}
+
+/* Style de chaque compétence */
+.skill {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.skill p {
+    font-weight: 500;
+    font-size: 1em;
+    margin-bottom: 5px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Style des barres de progression */
+.progress-bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: green;
+    border-radius: 5px;
+    transition: width 0.5s ease-in-out;
+}
+
+/* Media Query pour tablettes et petits écrans */
+@media (max-width: 768px) {
+    .competences-flex {
+        flex-direction: column; /* Passe en colonne sur mobile */
+        flex-wrap: wrap;
+    }
+    
+    .competences-card {
+        flex: none; /* Remet le comportement normal en mobile */
+        margin-bottom: 20px;
+    }
+}
+
+
+/* === CSS FINAL COMPLET - Section À propos === */
+
+/* Styles pour la section complète "À propos" */
+.apropos-section {
+    background-color: #f0f0f0; 
+    padding: 240px; 
+    color: #333;   
+    position: relative;
+    padding-bottom: 60px; 
+}
+
+/* Le conteneur interne pour limiter la largeur du contenu et le centrer */
+.apropos-section .conteneur {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    transform: translateX(-100px);
+}
+
+.apropos-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: 50%;
+    bottom: 0;
+    background-color: #f0f0f0;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    z-index: -1;
+}
+
+/* Titre "À propos" */
+.apropos-section h2 {
+    text-align: center;
+    margin-bottom: 70px;
+    margin-top: -200px;
+    color: green;
+    font-size: 1.7em;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+/* Conteneur Flexbox pour le texte et l'image côte à côte */
+.apropos-content {
+    display: flex;
+    justify-content: space-between; 
+    align-items: flex-start;
+    gap: 80px; 
+    margin-bottom: 0px; 
+    flex-wrap: wrap; 
+}
+
+/* Bloc de texte (à gauche) */
+.apropos-text {
+    flex: 2; 
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+}
+
+/* Style du paragraphe */
+.ptext {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Style du bouton */
+.cv-button {
+    background-color: green;
+    color: white;
+    padding: 15px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    margin-top: 0px;
+    align-self: flex-start;
+}
+
+.cv-button:hover {
+    background-color: green;
+}
+
+/* Image de profil */
+.apropos-image {
+    flex: 1; 
+    text-align: right;
+    transform: translateX(160px);
+}
+
+.apropos-image img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid green;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* === RESPONSIVE MOBILE === */
+@media (max-width: 768px) {
+    /* Section : réduction du padding énorme sur mobile */
+    .apropos-section {
+        padding: 80px 20px; /* Beaucoup plus raisonnable sur mobile */
+    }
+
+    .apropos-section .conteneur {
+        transform: none; /* ← Annule le décalage sur mobile */
+    }
+
+    /* Titre ajusté pour mobile */
+    .apropos-section h2 {
+        font-size: 2rem;
+        margin-top: -40px; /* Marge beaucoup plus réduite */
+        margin-bottom: 30px;
+    }
+    
+    /* Layout mobile : passage en colonne */
+    .apropos-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    /* Texte adapté pour mobile */
+    .apropos-text {
+        flex: none;
+        width: 100%;
+        font-size: 16px;
+        line-height: 1.6;
+        order: 2; /* Texte après l'image */
+    }
+    
+    /* Image en premier sur mobile */
+    .apropos-image {
+        flex: none;
+        order: 1; /* Image avant le texte */
+        margin-bottom: 30px;
+        transform: none;
+    }
+    
+    .apropos-image img {
+        width: 200px;
+        height: 200px;
+    }
+    
+    /* Bouton centré et adapté mobile */
+    .cv-button {
+        display: block;
+        margin: 30px auto 0;
+        padding: 15px 30px;
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+    }
+}
+
+/* Pour les très petits écrans */
+@media (max-width: 480px) {
+    /* Section encore plus compacte */
+    .apropos-section {
+        padding: 60px 15px;
+    }
+    
+    /* Titre plus petit */
+    .apropos-section h2 {
+        font-size: 1.8rem;
+        margin-top: -30px;
+    }
+    
+    /* Texte plus compact */
+    .apropos-text {
+        font-size: 15px;
+        padding: 0 10px;
+    }
+    
+    /* Image plus petite */
+    .apropos-image img {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .apropos-image {
+        transform: none; 
+    }
+
+    /* Espacement réduit */
+    .apropos-content {
+        gap: 20px;
+    }
+    
+    /* Bouton adapté petits écrans */
+    .cv-button {
+        padding: 12px 25px;
+        font-size: 14px;
+    }
+}
+ul, li {
+    padding: 0;
+}
+
+
+
+
+/* Styles pour le header */
+header {
+    background-color: #000;
+    color: #fff;
+    padding: 20px 0;
+    font-weight: 600;
+    margin-top: -20px; 
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: 50%;
+    bottom: 0;
+    background-color: #000; /* ← Votre couleur noire originale */
+    margin-left: -50vw;
+    margin-right: -50vw;
+    z-index: -1;
+}
+/* Styles pour la navigation à l'intérieur du header */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Style de la liste des liens de navigation */
+.liens-container ul {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+}
+
+/* S'assure que les liens sont blancs */
+header a {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Styles pour le conteneur principal */
+.struct {
+    max-width: 600px;
+    margin: 40px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    transform: translateY(-10px);
+    padding: 20px; /* Ajout de padding interne */
+}
+
+.bloc-contact {
+    background-color: transparent;
+    padding: 20px 0; 
+    position: relative;
+}
+
+.bloc-contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: 50%;
+    bottom: 0;
+    background-color: #000;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    z-index: -1;
+}
+
+.struct h3 {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    line-height: 1.4;
+    font-size: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.struct div {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+/* Styles spécifiques pour la div nom-prenom */
+.nom-prenom {
+    display: flex;
+    flex-direction: row; /* Disposition horizontale */
+    gap: 15px; /* Espacement entre les deux champs */
+    margin-bottom: 20px;
+}
+
+.nom-prenom > div {
+    flex: 1; /* Chaque champ prend la même largeur */
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0; /* Enlever la marge bottom pour éviter l'espacement */
+}
+
+.struct input[type="text"],
+.struct textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.struct textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.struct button {
+    display: block;
+    width: 100px;
+    margin: 0 auto;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: green;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.struct button:hover {
+    background-color: green;
+}
+
+.struct label {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+}
+
+/* Media query pour les petits écrans */
+@media (max-width: 600px) {
+    .nom-prenom {
+        flex-direction: column; /* Retour en colonne sur mobile */
+        gap: 0;
+    }
+    
+    .nom-prenom > div {
+        margin-bottom: 20px; /* Restaurer la marge sur mobile */
+    }
+}
+
+/* Style général du footer */
+footer {
+    padding: 20px 0;
+}
+
+/* Conteneur principal qui gère la disposition */
+#cont {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Styles pour les paragraphes du footer */
+#cont p {
+    margin: 0;
+    font-size: 17px;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+}
+
+.structuration {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+li {
+    list-style-type: none;
+}
+
+/* Bouton hamburger - masqué par défaut */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 10px;
+    background: none;
+    border: none;
+    z-index: 1001;
+}
+
+.hamburger-line {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+/* Animation hamburger vers X */
+.mobile-menu-toggle.active .hamburger-line:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.mobile-menu-toggle.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active .hamburger-line:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Menu mobile */
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.95);
+    z-index: 1000;
+    padding-top: 80px;
+    transition: all 0.3s ease;
+    transform: translateY(-100%);
+}
+
+.mobile-menu.active {
+    transform: translateY(0);
+}
+
+.mobile-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.mobile-menu li {
+    margin: 20px 0;
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 15px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu a:hover {
+    color: green;
+}
+
+/* Responsive : activer sur mobile */
+@media (max-width: 768px) {
+    /* Afficher le bouton hamburger */
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    /* Afficher le conteneur du menu mobile */
+    .mobile-menu {
+        display: block;
+    }
+    
+    /* Masquer le menu desktop */
+    .liens-container {
+        display: none;
+    }
+}
+
+.ing{
+    font-weight: bold;
+    font-style: italic;
+}
+
+.me {
+    font-weight: bold;
+    font-style: italic;
+    color: green;
+}
+
+.me-footer {
+    font-weight: bold; 
+    color: green;
+}
+
+.lang {
+    font-weight: bold;
+}
+
+.mas {
+    font-style: italic;
+}
+
+.name-menu {
+    color: green;
+}
+
+.contcol {
+    color: green;
+}
